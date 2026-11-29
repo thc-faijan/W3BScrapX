@@ -1,11 +1,19 @@
 import requests
 
-# Fetch content from a website
-url = 'http://quotes.toscrape.com'
-response = requests.get(url)
+# Fetching data about Mars using query parameters, REST API, and custom headers
+url = 'https://en.wikipedia.org/w/api.php'
+# TODO: Update the code to fetch details about Jupiter instead and add the headers
+params = {
+    'action': 'query',
+    'prop': 'info',
+    'titles': 'Jupiter',
+    'format': 'json'
+}
+headers = {
+    'User-Agent': 'BasicPythonWebRequestsCourse/1.0 (example@example.com)'
+}
+response = requests.get(url, params=params, headers=headers)
 
 if response.ok:
-    print("Content fetched successfully!")
-    print(response.text[:500])  # Display the first 500 characters of the webpage content
-else:
-    print("Failed to fetch content.")
+    print(response.json()['query']['pages'])  # Prints information about Mars page 
+    
